@@ -201,12 +201,14 @@ class Listener(RDLListener) :
 
       # Add write and read methods for whole register
       print("    inline void     value (const " + base_type + " data) {")
-      print("                        VTransUserCommon(WRITE_OP, &reg, data, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
+      print("                        uint32_t addr = reg;")
+      print("                        VTransUserCommon(WRITE_OP, &addr, data, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
       print("                        VTick(rand() % " + str(self.delay) + ", false, false, SOC_OSVVM_NODE" + str(self.node) + ");")
       print("                    };\n")
       print("    inline " + base_type + " value()                    {")
+      print("                        uint32_t addr = reg;")
       print("                        uint32_t rdata;")
-      print("                        rdata = VTransUserCommon(READ_OP, &reg, (uint32_t)0, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
+      print("                        rdata = VTransUserCommon(READ_OP, &addr, (uint32_t)0, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
       print("                        VTick(rand() % " + str(self.delay) + ", false, false, SOC_OSVVM_NODE" + str(self.node) + ");\n")
       print("                        return rdata;")
       print("                    };")
@@ -252,7 +254,8 @@ class Listener(RDLListener) :
 
       print("                        rdata &= " + hex(0xffffffff & ~(((1 << (msb+1-lsb))-1) << lsb)) + ";")
 
-      print("                        rdata |= (data & " + hex((1 << (msb+1-lsb))-1) + ") << " + str(lsb) + ";")
+      print("                        rdata |= (data & " + hex((1 << (msb+1-lsb))-1) + ") << " + str(lsb) + ";\n")
+      print("                        reg64_off = reg + " + str(offset) + ";");
       print("                        VTransUserCommon(WRITE_OP, &reg64_off, rdata, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
       print("                        VTick(rand() % " + str(self.delay) + ", false, false, SOC_OSVVM_NODE" + str(self.node) + ");")
       print("                      };\n")
@@ -377,39 +380,28 @@ class Listener(RDLListener) :
 
           if child.is_array :
 
-            # Check array dimensions
-            if len(child.array_dimensions) != 1 :
-              sys.exit("***ERROR: encountered multi-dimensional array. Not supported")
-
-            child_name      = child_name[:-2]
-            array_dimension = str(child.array_dimensions[0])
-
-            print("        for(int idx = 0; idx < " + array_dimension + "; idx++)\n        {")
-            print("            " + child_name + "[idx] = new " + type_prefix + "_" + child_type + "_t (base_addr +")
-            if size_list :
-              for element in size_list :
-                print("                                                                                   " + element + " +");
-            print("                                                                                   idx * sizeof(" + type_prefix + "_" + child_type + "_t)/4);")
-            print("        };\n")
-
-            size_list.append(array_dimension + "*sizeof(" + type_prefix + "_" + child_type + "_t)/4")
-            ptr_list.append("    " + type_prefix + "_" + child_type + "_t* " + child_name + "[" + array_dimension + "];")
-
+            # # Check array dimensions
+            # if len(child.array_dimensions) != 1 :
+            #   sys.exit("***ERROR: encountered multi-dimensional array. Not supported")
+            # 
+            # child_name      = child_name[:-2]
+            # array_dimension = str(child.array_dimensions[0])
+            # 
+            # print("        for(int idx = 0; idx < " + array_dimension + "; idx++)\n        {")
+            # print("            " + child_name + "[idx] = new " + type_prefix + "_" + child_type + "_t (base_addr +")
+            # if size_list :
+            #   for element in size_list :
+            #     print("                                                                                   " + element + " +");
+            # print("                                                                                   idx * sizeof(" + type_prefix + "_" + child_type + "_t)/4);")
+            # print("        };\n")
+            # 
+            # size_list.append(array_dimension + "*sizeof(" + type_prefix + "_" + child_type + "_t)/4")
+            # ptr_list.append("    " + type_prefix + "_" + child_type + "_t* " + child_name + "[" + array_dimension + "];")
+            # 
+            sys.exit("***ERROR: encountered array. Not currently supported")
           else :
-
-            print("        " + child_name +" = new " + type_prefix + "_" + child_type + "_t (base_addr", end='')
-            if size_list :
-              print(" +")
-              for element in size_list :
-                print("                                                                                   " + element, end='')
-                if element == size_list[-1] :
-                  print('')
-                else :
-                  print(" + ")
-              print("                                                                                    );")
-            else:
-              print(");")
-
+            print("        " + child_name +" = new " + type_prefix + "_" + child_type + "_t ((uint32_t*)" + hex(child.absolute_address) + ");")
+              
             size_list.append("sizeof(" + type_prefix + "_" + child_type + "_t)/4")
             ptr_list.append("    " + type_prefix + "_" + child_type + "_t* " + child_name + ";")
 

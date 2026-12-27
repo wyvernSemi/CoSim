@@ -37,6 +37,10 @@
 include  ./testbench/TbAxi4Lite
 include  ./testbench/TbAxi4Lite/tests.pro
 
+# Analyze Axi4Lite RDL testbench and run tests on it
+include  ./testbench/TbAxi4LiteRdl
+include  ./testbench/TbAxi4LiteRdl/tests.pro
+
 # Analyze Axi4 testbench and run tests on it
 include  ./testbench/TbAxi4
 include  ./testbench/TbAxi4/tests.pro

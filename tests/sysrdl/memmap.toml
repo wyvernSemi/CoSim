@@ -1,0 +1,6 @@
+# Configuration specific to regblock-vhdl
+
+[regblock-vhdl]
+
+# Asynchronous, active low reset
+default_reset = "arst_n"

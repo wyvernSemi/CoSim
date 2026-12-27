@@ -1,0 +1,818 @@
+// =========================================================================
+//
+//  File Name:         memmap.rdl
+//  Design Unit Name:  memmep
+//  Revision:          OSVVM MODELS STANDARD VERSION
+//
+//  Maintainer:        Simon Southwell email:  simon.southwell@gmail.com
+//  Contributor(s):
+//     Simon Southwell      simon.southwell@gmail.com
+//
+//
+//  Description:
+//      Example SystemRTDL memory map for OSVVM
+//
+//  Revision History:
+//    Date      Version    Description
+//    12/2026   2026.12    Initial revision
+//
+//
+//  This file is part of OSVVM.
+//
+//  Copyright (c) 2026 by [OSVVM Authors](../AUTHORS.md)
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//      https://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//  limitations under the License.
+//
+// =========================================================================
+
+// #######################################
+// Cyclone V GPIO0 peripheral
+// #######################################
+
+regfile gpio0 {
+
+  name = "gpio0";
+  desc = "Cyclone V GPIO0 Register";
+
+  alignment = 4;
+
+  reg {
+
+    name = "Port A Data Register";
+
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:29] = 0x0;
+
+    field {
+      name = "swporta_dr";
+      sw   = rw;
+      hw   = r;
+    } SWPORTA_DR[28:0] = 0x00000000;
+
+  } gpio_swporta_dr ;
+
+  reg {
+
+    name = "Port A Data Direction Register";
+
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:29] = 0x0;
+
+    field {
+      name = "swporta_ddr";
+      sw   = rw;
+      hw   = r;
+    } SWPORTA_DDR[28:0]= 0x00000000;
+
+  } gpio_swporta_ddr;
+
+  reg {
+
+    name = "Interrupt Enable Register";
+
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:29] = 0x0;
+
+    field {
+      name = "inten";
+      sw   = rw;
+      hw   = r;
+    } INTEN[28:0]= 0x00000000;
+
+  } gpio_inten @ 0x30;
+
+  reg {
+
+    name = "Interrupt Mask Register";
+
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:29] = 0x0;
+
+    field {
+      name = "intmask";
+      sw   = rw;
+      hw   = r;
+    } INTMASK[28:0]= 0x00000000;
+
+  } gpio_intmask;
+
+  reg {
+      
+    name = "Interrupt Level Register";
+    
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:29] = 0x0;
+
+    field {
+      name = "inttype_level";
+      sw   = rw;
+      hw   = r;
+    } INTTYPE_LEVEL[28:0]= 0x00000000;
+
+  } gpio_inttype_level;
+
+  reg {
+      
+    name = "Interrupt Polarity Register";
+    
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:29] = 0x0;
+
+    field {
+      name = "int_polarity";
+      sw   = rw;
+      hw   = r;
+    } INT_POLARITY[28:0]= 0x00000000;
+
+  } gpio_int_polarity;
+
+  reg {
+      
+    name = "Interrupt Status Register";
+    
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:29] = 0x0;
+
+    field {
+      name = "intstatus";
+      sw   = r;
+      hw   = w;
+    } INTSTATUS[28:0]= 0x00000000;
+
+  } gpio_intstatus;
+
+  reg {
+    
+    name = "Raw Interrupt Status Register";
+    
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:29] = 0x0;
+
+    field {
+      name = "raw_intstatus";
+      sw   = r;
+      hw   = w;
+    } RAW_INTSTATUS[28:0]= 0x00000000;
+
+  } gpio_raw_intstatus;
+
+  reg {
+      
+    name = "Debounce Enable Register";
+    
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:29] = 0x0;
+
+    field {
+      name = "debounce";
+      sw   = rw;
+      hw   = r;
+    } DEBOUNCE[28:0]= 0x00000000;
+
+  } gpio_debounce;
+
+  reg {
+    
+    name = "Clear Interrupt Register";
+    
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:29] = 0x0;
+
+    field {
+      name = "porta_eoi";
+      sw   = w;
+      hw   = r;
+    } PORTA_EOI[28:0]= 0x00000000;
+
+  } gpio_porta_eoi;
+
+  reg {
+    
+    name = "External Port A Register";
+    
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:29] = 0x0;
+
+    field {
+      name = "ext_porta";
+      sw   = r;
+      hw   = w;
+    } EXT_PORTA[28:0]= 0x00000000;
+
+  } gpio_ext_porta;
+
+  reg {
+    
+    name = "Synchronization Level Register";
+    
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:1] = 0x00000000;
+
+    field {
+      name = "ls_sync";
+      sw   = r;
+      hw   = w;
+    } LS_SYNC[0:0]= 0x0;
+
+  } gpio_ls_sync @ 0x60;
+
+  reg {
+    
+    name = "ID Code Register";
+
+    field {
+      name = "id_code";
+      sw   = r;
+      hw   = w;
+    } ID_CODE[31:0]= 0x0;
+
+  } gpio_id_code;
+
+  reg {
+    
+    name = "GPIO Version Register";
+
+    field {
+      name = "ver_id_code";
+      sw   = r;
+      hw   = w;
+    } VER_ID_CODE[31:0]= 0x3230382a;
+
+  } gpio_ver_id_code @ 0x6c;
+
+  reg {
+    
+    name = "Configuration Register 2";
+
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:20] = 0x0;
+
+    field {
+      name = "encoded_id_pwidth_d";
+      sw   = r;
+      hw   = w;
+    } ENCODED_ID_PWIDTH_D[19:15]= 0x7;
+
+    field {
+      name = "encoded_id_pwidth_c";
+      sw   = r;
+      hw   = w;
+    } ENCODED_ID_PWIDTH_C[14:10]= 0x7;
+
+    field {
+      name = "encoded_id_pwidth_b";
+      sw   = r;
+      hw   = w;
+    } ENCODED_ID_PWIDTH_B[9:5]= 0x7;
+
+    field {
+      name = "encoded_id_pwidth_a";
+      sw   = r;
+      hw   = w;
+    } ENCODED_ID_PWIDTH_A[4:0]= 0x1c;
+
+  } gpio_config_reg2 @ 0x70;
+
+  reg {
+    
+    name = "Configuration Register 1";
+
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED1[31:21] = 0x0;
+
+    field {
+      name = "encoded_id_width";
+      sw   = r;
+      hw   = w;
+    } ENCODED_ID_WIDTH[20:16]= 0x1f;
+
+    field {
+      name = "gpio_id";
+      sw   = r;
+      hw   = w;
+    } GPIO_ID[15:15]= 0x1;
+
+    field {
+      name = "add_encoded_params";
+      sw   = r;
+      hw   = w;
+    } ADD_ENCODED_PARAMS[14:14]= 0x1;
+
+    field {
+      name = "debounce";
+      sw   = r;
+      hw   = w;
+    } DEBOUNCE[13:13]= 0x1;
+
+    field {
+      name = "porta_intr";
+      sw   = r;
+      hw   = w;
+    } PORTA_INTR[12:12]= 0x1;
+
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED0[11:9] = 0x0;
+
+    field {
+      name = "hw_porta";
+      sw   = r;
+      hw   = w;
+    } HW_PORTA[8:8]= 0x0;
+
+    field {
+      name = "portd_single_ctl";
+      sw   = r;
+      hw   = w;
+    } PORTD_SINGLE_CTL[7:7]= 0x1;
+
+    field {
+      name = "portc_single_ctl";
+      sw   = r;
+      hw   = w;
+    } PORTC_SINGLE_CTL[6:6]= 0x1;
+
+    field {
+      name = "portb_single_ctl";
+      sw   = r;
+      hw   = w;
+    } PORTB_SINGLE_CTL[5:5]= 0x1;
+
+    field {
+      name = "porta_single_ctl";
+      sw   = r;
+      hw   = w;
+    } PORTA_SINGLE_CTL[4:4]= 0x1;
+
+    field {
+      name = "num_ports";
+      sw   = r;
+      hw   = w;
+    } NUM_PORTS[3:2]= 0x0;
+
+    field {
+      name = "apb_data_width";
+      sw   = r;
+      hw   = w;
+    } APB_DATA_WIDTH[1:0]= 0x2;
+
+  } gpio_config_reg1;
+};
+
+// #######################################
+// Cyclone V UART0 peripheral
+// #######################################
+
+regfile uart0 {
+  name = "uart0";
+  desc = "Cyclone V UART Registers";
+
+  alignment = 4;
+
+  reg {
+
+    name = "Rx Buffer, Tx Holding, and Divisor Latch Low";
+
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:8] = 0x0000000;
+
+    field {
+      name = "value";
+      sw   = rw;
+      hw   = r;
+    } VALUE[7:0] = 0x00;
+  } rbr_thr_dll ;
+
+  reg {
+
+    name = "Interrupt Enable and Divisor Latch High";
+
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:8] = 0x0000000;
+
+    field {
+      name = "ptime_dlh7";
+      sw   = rw;
+      hw   = r;
+    } PTIME_DLH7[7:7] = 0x00;
+
+    field {
+      name = "dlh6";
+      sw   = rw;
+      hw   = r;
+    } PTIME_DLH6[6:6] = 0x00;
+
+    field {
+      name = "dlh5";
+      sw   = rw;
+      hw   = r;
+    } PTIME_DLH5[5:5] = 0x00;
+
+    field {
+      name = "dlh4";
+      sw   = rw;
+      hw   = r;
+    } PTIME_DLH4[4:4] = 0x00;
+
+    field {
+      name = "edssi_dhl3";
+      sw   = rw;
+      hw   = r;
+    } EDSSI_DHL3[3:3] = 0x00;
+
+    field {
+      name = "elsi_dhl2";
+      sw   = rw;
+      hw   = r;
+    } ELSI_DHL2[2:2] = 0x00;
+
+    field {
+      name = "etlbei_dlhl";
+      sw   = rw;
+      hw   = r;
+    } ETLBEI_DLHL[1:1] = 0x00;
+
+    field {
+      name = "erbfi_dlh0";
+      sw   = rw;
+      hw   = r;
+    } erbfi_dlh0[0:0] = 0x00;
+
+  } ier_dlh;
+
+  reg {
+
+    name = "Interrupt Identity Register (when read) and FIFO Control (when written)";
+
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:8] = 0x0000000;
+
+    field {
+      name = "iir_fifoen";
+      sw = r;
+      hw = w;
+    } IIR_FIFOEN[7:6] = 0x0;
+
+    field {
+      name = "iir_id";
+      sw = r;
+      hw = w;
+    } IIR_ID[3:0] = 0x1;
+
+    field {
+      name = "fcr_rt";
+      sw   = w;
+      hw   = r;
+    } FCR_RT[7:6] = 0x0;
+
+    field {
+      name = "fcr_tet";
+      sw   = w;
+      hw   = r;
+    } FCR_TET[5:4] = 0x0;
+
+    field {
+      name = "fcr_dmam";
+      sw   = w;
+      hw   = r;
+    } FCR_DMAM[3:3] = 0x0;
+
+    field {
+      name = "fcr_xfifor";
+      sw   = w;
+      hw   = r;
+    } FCR_XFIFOR[2:2] = 0x0;
+
+
+    field {
+      name = "fcr_rfifor";
+      sw   = w;
+      hw   = r;
+    } FCR_RFIFOR[1:1] = 0x0;
+
+  } iir_fcr ;
+
+
+  reg {
+
+    name = "Line Control Register (When Written)";
+
+    field {
+      name = "reserved1";
+      sw   = r;
+      hw   = r;
+    } RESERVED1[31:8] = 0x0000000;
+
+    field {
+      name = "dlab";
+      sw   = rw;
+      hw   = r;
+    } DLAB[7:7] = 0x0;
+
+    field {
+      name = "break";
+      sw   = rw;
+      hw   = r;
+    } BREAK[6:6] = 0x0;
+
+    field {
+      name = "reserved0";
+      sw   = r;
+      hw   = r;
+    } RESERVED0[5:5] = 0x0;
+
+    field {
+      name = "eps";
+      sw   = rw;
+      hw   = r;
+    } EPS[4:4] = 0x0;
+
+    field {
+      name = "pen";
+      sw   = rw;
+      hw   = r;
+    } PEN[3:3] = 0x0;
+
+    field {
+      name = "stop";
+      sw   = rw;
+      hw   = r;
+    } STOP[2:2] = 0x0;
+
+    field {
+      name = "dls";
+      sw   = rw;
+      hw   = r;
+    } DLS[1:0] = 0x0;
+
+  } lcr ;
+
+  reg {
+
+    name = "Modem Control Register";
+
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED[31:6] = 0x0000000;
+
+    field {
+        name = "afce";
+        sw   = rw;
+        hw   = r;
+    } AFCE[5:5] = 0x0;
+
+    field {
+        name = "loopback";
+        sw   = rw;
+        hw   = r;
+    } LOOPBACK[4:4] = 0x0;
+
+    field {
+        name = "out2";
+        sw   = rw;
+        hw   = r;
+    } OUT2[3:3] = 0x0;
+
+    field {
+        name = "out1";
+        sw   = rw;
+        hw   = r;
+    } OUT1[2:2] = 0x0;
+
+    field {
+        name = "rts";
+        sw   = rw;
+        hw   = r;
+    } RTS[1:1] = 0x0;
+
+    field {
+        name = "dtr";
+        sw   = rw;
+        hw   = r;
+    } DTR[0:0] = 0x0;
+  } mcr ;
+
+  reg {
+
+    name = "Line Status Register";
+
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED [31:8] = 0x0000000;
+
+    field {
+      name = "rfe";
+      sw   = r;
+      hw   = w;
+    } RFE [7:7] = 0x0;
+
+    field {
+      name = "temt";
+      sw   = r;
+      hw   = w;
+    } TEMT [6:6] = 0x1;
+
+    field {
+      name = "thre";
+      sw   = r;
+      hw   = w;
+    } THRE [5:5] = 0x1;
+
+    field {
+      name = "bi";
+      sw   = r;
+      hw   = w;
+    } BI [4:4] = 0x0;
+
+    field {
+      name = "fe";
+      sw   = r;
+      hw   = w;
+    } FE [3:3] = 0x0;
+
+    field {
+      name = "pe";
+      sw   = r;
+      hw   = w;
+    } PE [2:2] = 0x0;
+
+    field {
+      name = "oe";
+      sw   = r;
+      hw   = w;
+    } OE [1:1] = 0x0;
+
+    field {
+      name = "dr";
+      sw   = r;
+      hw   = w;
+    } DR [0:0] = 0x0;
+
+  } lsr ;
+
+  reg {
+
+    name = "Modem Status Register";
+
+    field {
+      name = "reserved";
+      sw   = r;
+      hw   = r;
+    } RESERVED [31:8] = 0x0000000;
+
+    field {
+      name = "dcd";
+      sw   = r;
+      hw   = w;
+    } DCD [7:7] = 0x0;
+
+    field {
+      name = "ri";
+      sw   = r;
+      hw   = w;
+    } RI [6:6] = 0x1;
+
+    field {
+      name = "DSR";
+      sw   = r;
+      hw   = w;
+    } DSR [5:5] = 0x1;
+
+    field {
+      name = "cts";
+      sw   = r;
+      hw   = w;
+    } CTS [4:4] = 0x0;
+
+    field {
+      name = "ddcd";
+      sw   = r;
+      hw   = w;
+    } DCDD [3:3] = 0x0;
+
+    field {
+      name = "teri";
+      sw   = r;
+      hw   = w;
+    } TERI [2:2] = 0x0;
+
+    field {
+      name = "ddsr";
+      sw   = r;
+      hw   = w;
+    } DDSR [1:1] = 0x0;
+
+    field {
+      name = "dcts";
+      sw   = r;
+      hw   = w;
+    } DCTS [0:0] = 0x0;
+
+  } msr ;
+
+};
+
+// #######################################
+// Peripheral address map
+// #######################################
+addrmap cyclonev_periphs {
+
+  littleendian;
+  default accesswidth = 32;
+  default regwidth    = 32;
+  alignment           = 4;
+  addressing          = compact;
+
+  gpio0 gpio0 @ 0x00708000;
+  uart0 uart0 @ 0x00c02000;
+};
+
+// #######################################
+// Top level address map, including memory
+// #######################################
+
+addrmap osvvm {
+
+  external mem mem_rom {
+    name       = "rom";
+    desc       = "Read Only Memory";
+    mementries = 65536;
+    memwidth   = 32;
+  } rom @ 0x00000000;
+
+  external mem mem_ram {
+    name       = "ram";
+    desc       = "Random Access Memory";
+    mementries = 65536;
+    memwidth   = 32;
+  } ram @ 0x10000000;
+
+  cyclonev_periphs periphs @ 0xff000000;
+};
