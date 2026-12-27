@@ -75,7 +75,7 @@ architecture TestHarness of TbAxi4LiteRdl is
         ) ;
 
 --  -- AXI Manager Functional Interface
-  signal   AxiBus, AxiBusDummy : Axi4LiteRecType(
+  signal   AxiBus : Axi4LiteRecType(
     WriteAddress( Addr (AXI_ADDR_WIDTH-1 downto 0) ),
     WriteData   ( Data (AXI_DATA_WIDTH-1 downto 0),   Strb(AXI_STRB_WIDTH-1 downto 0) ),
     ReadAddress ( Addr (AXI_ADDR_WIDTH-1 downto 0) ),

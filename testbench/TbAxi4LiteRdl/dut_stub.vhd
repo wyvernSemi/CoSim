@@ -3,14 +3,13 @@
 --  Design Unit Name:  TbAxi4LiteRdl
 --  Revision:          OSVVM MODELS STANDARD VERSION
 --
---  Maintainer:          Jim Lewis  email: jim@synthworks.com
+--  Maintainer:        Simon Southwell  simon.southwell@gmail.com
 --  Contributor(s):
---     Jim Lewis        jim@synthworks.com
 --     Simon Southwell  simon.southwell@gmail.com
 --
 --
 --  Description:
---      DUT stub fot TbAxi4LiteRdl test bench
+--      DUT stub for TbAxi4LiteRdl test bench
 --
 --  Developed by:
 --        SynthWorks Design Inc.
@@ -132,6 +131,19 @@ begin
     AxiBus.ReadData.Valid                                    <= RegAxi4BusOut.RVALID ;
     AxiBus.ReadData.Data                                     <= RegAxi4BusOut.RDATA ;
     AxiBus.ReadData.Resp                                     <= RegAxi4BusOut.RRESP ;
+    
+    -- For NVC, need to make sure to tri-state inputs
+    AxiBus.WriteAddress.Valid                                <= 'Z' ;
+    AxiBus.WriteAddress.Addr(31 downto 0)                    <= (others => 'Z') ;
+    AxiBus.WriteAddress.Prot                                 <= (others => 'Z') ;
+    AxiBus.WriteData.Valid                                   <= 'Z' ;
+    AxiBus.WriteData.Data(31 downto 0)                       <= (others => 'Z') ;
+    AxiBus.WriteData.Strb(3 downto 0)                        <= (others => 'Z') ;
+    AxiBus.WriteResponse.Ready                               <= 'Z' ; 
+    AxiBus.ReadAddress.Valid                                 <= 'Z' ;
+    AxiBus.ReadAddress.Addr(31 downto 0)                     <= (others => 'Z') ;
+    AxiBus.ReadAddress.Prot                                  <= (others => 'Z') ;
+    AxiBus.ReadData.Ready                                    <= 'Z' ; 
   
   end process AxiBusDrive;
 
