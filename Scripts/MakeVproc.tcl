@@ -163,6 +163,9 @@ proc mk_vproc_common {testname libname} {
   }
 
   exec make --no-print-directory -C $::osvvm::OsvvmCoSimDirectory \
+            -f Scripts/enum.mk
+  
+  exec make --no-print-directory -C $::osvvm::OsvvmCoSimDirectory \
             -f $mkfilearg                                         \
             SIM=$sim                                              \
             USRCDIR=$testname                                     \
@@ -181,6 +184,8 @@ proc mk_vproc_common {testname libname} {
 proc mk_vproc_clean {testname} {
   exec make --no-print-directory -C $::osvvm::OsvvmCoSimDirectory \
             USRCDIR=$testname OPDIR=$::osvvm::CurrentSimulationDirectory  clean
+  exec make --no-print-directory -C $::osvvm::OsvvmCoSimDirectory \
+            -f Scripts/enum.mk clean
 }
 
 # -------------------------------------------------------------------------
@@ -261,6 +266,9 @@ proc MkVprocGhdlMain {testname {libname ""} } {
   puts "MkVprocGhdlMain $testname $libname"
 
   set ::env(LD_LIBRARY_PATH) ./
+  
+  exec make -f $::osvvm::OsvvmCoSimDirectory/Scripts/enum.mk clean
+  exec make -f $::osvvm::OsvvmCoSimDirectory/Scripts/enum.mk
 
   exec make -f $::osvvm::OsvvmCoSimDirectory/makefile.ghdl clean
 

@@ -101,7 +101,7 @@ static std::mutex *acc_mx[VP_MAX_NODES];
 // -------------------------------------------------------------------------
 static void VInitSendBuf(send_buf_t &sbuf)
 {
-    sbuf.op              = NOT_DRIVEN;
+    sbuf.op              = addr_bus_enum::NOT_DRIVEN;
     sbuf.type            = trans_idle;
     sbuf.addr            = 0;
     sbuf.prot            = 0;
@@ -368,7 +368,7 @@ uint8_t VTransUserCommon (const int op, uint32_t *addr, const uint8_t data, int*
     sbuf.type            = trans32_byte;
     sbuf.addr            = *addr;
     sbuf.prot            = prot;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
 
     *((uint8_t*)sbuf.data) = data & 0xffU;
 
@@ -397,7 +397,7 @@ uint16_t VTransUserCommon (const int op, uint32_t *addr, const uint16_t data,  i
     sbuf.type            = trans32_hword;
     sbuf.addr            = *addr;
     sbuf.prot            = prot;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
 
     *((uint16_t*)sbuf.data) = data & 0xffffU;
 
@@ -426,7 +426,7 @@ uint32_t VTransUserCommon (const int op, uint32_t *addr, const uint32_t data, in
     sbuf.type            = trans32_word;
     sbuf.addr            = *addr;
     sbuf.prot            = prot;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
 
     *((uint32_t*)sbuf.data) = data;
 
@@ -455,7 +455,7 @@ uint8_t VTransUserCommon (const int op, uint64_t *addr, const uint8_t data, int*
     sbuf.type            = trans64_byte;
     sbuf.addr            = *addr;
     sbuf.prot            = prot;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
 
     *((uint8_t*)sbuf.data) = data & 0xffU;
 
@@ -484,7 +484,7 @@ uint16_t VTransUserCommon (const int op, uint64_t *addr, const uint16_t data, in
     sbuf.type            = trans64_hword;
     sbuf.addr            = *addr;
     sbuf.prot            = prot;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
 
     *((uint16_t*)sbuf.data) = data & 0xffffU;
 
@@ -513,7 +513,7 @@ uint32_t VTransUserCommon (const int op, uint64_t *addr, const uint32_t data, in
     sbuf.type            = trans64_word;
     sbuf.addr            = *addr;
     sbuf.prot            = prot;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
 
     *((uint32_t*)sbuf.data) = data;
 
@@ -542,7 +542,7 @@ uint64_t VTransUserCommon (const int op, uint64_t *addr, const uint64_t data, in
     sbuf.type            = trans64_dword;
     sbuf.addr            = *addr;
     sbuf.prot            = prot;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
 
     *((uint64_t*)sbuf.data) = data;
 
@@ -571,7 +571,7 @@ void VTransBurstCommon (const int op, const int param, const uint32_t addr, uint
     sbuf.type            = trans32_burst;
     sbuf.addr            = addr;
     sbuf.prot            = prot;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
     sbuf.param           = param;
     sbuf.num_burst_bytes = bytesize % DATABUF_SIZE;
 
@@ -590,7 +590,7 @@ void VTransBurstCommon (const int op, const int param, const uint32_t addr, uint
 
     VExch(&sbuf, &rbuf, node);
 
-    if (op == READ_BURST && param != BURST_TRANS && !is_fill)
+    if (op == addr_bus_enum::READ_BURST && param != BURST_TRANS && !is_fill)
     {
         for (int idx = 0; idx < sbuf.num_burst_bytes; idx++)
         {
@@ -618,7 +618,7 @@ void VTransBurstCommon (const int op, const int param, const uint64_t addr, uint
     sbuf.type            = trans64_burst;
     sbuf.addr            = addr;
     sbuf.prot            = prot;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
     sbuf.param           = param;
     sbuf.num_burst_bytes = bytesize % DATABUF_SIZE;
 
@@ -637,7 +637,7 @@ void VTransBurstCommon (const int op, const int param, const uint64_t addr, uint
 
     VExch(&sbuf, &rbuf, node);
 
-    if (op == READ_BURST && param != BURST_TRANS)
+    if (op == addr_bus_enum::READ_BURST && param != BURST_TRANS)
     {
         for (int idx = 0; idx < sbuf.num_burst_bytes; idx++)
         {
@@ -661,7 +661,7 @@ int VTransGetCount (const int op, const uint32_t node)
 
     VInitSendBuf(sbuf);
 
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
 
     VExch(&sbuf, &rbuf, node);
 
@@ -682,7 +682,7 @@ void VTransTransactionWait (const int op, const uint32_t node)
 
     VInitSendBuf(sbuf);
 
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
 
     VExch(&sbuf, &rbuf, node);
 
@@ -704,7 +704,7 @@ uint8_t VStreamUserCommon (const int op, const uint8_t data, const int param, co
     VInitSendBuf(sbuf);
 
     sbuf.type            = stream_snd_byte;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
     sbuf.param           = param;
 
     *((uint8_t*)sbuf.data) = data & 0xffU;
@@ -729,14 +729,14 @@ bool VStreamUserGetCommon (int op, uint8_t *rdata, int *status, const uint8_t wd
     VInitSendBuf(sbuf);
 
     sbuf.type            = stream_get_byte;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
     sbuf.param           = param;
 
     *((uint8_t*)sbuf.data) = wdata & 0xffU;
 
     VExch(&sbuf, &rbuf, node);
 
-    if (op != TRY_CHECK)
+    if (op != stream_enum::TRY_CHECK)
     {
         *status = rbuf.status;
         *rdata = rbuf.data_in & 0xffU;
@@ -761,7 +761,7 @@ uint16_t VStreamUserCommon (const int op, const uint16_t data, const int param, 
     VInitSendBuf(sbuf);
 
     sbuf.type            = stream_snd_hword;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
     sbuf.param           = param;
 
     *((uint16_t*)sbuf.data) = data & 0xffffU;
@@ -786,14 +786,14 @@ bool VStreamUserGetCommon (int op, uint16_t *rdata, int *status, const uint16_t 
     VInitSendBuf(sbuf);
 
     sbuf.type            = stream_get_hword;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
     sbuf.param           = param;
 
     *((uint16_t*)sbuf.data) = wdata & 0xffffU;
 
     VExch(&sbuf, &rbuf, node);
 
-    if (op != TRY_CHECK)
+    if (op != stream_enum::TRY_CHECK)
     {
         *status = rbuf.status;
         *rdata = rbuf.data_in & 0xffffU;
@@ -818,7 +818,7 @@ uint32_t VStreamUserCommon (const int op, const uint32_t data, const int param, 
     VInitSendBuf(sbuf);
 
     sbuf.type            = stream_snd_word;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
     sbuf.param           = param;
 
     *((uint32_t*)sbuf.data) = data & 0xffffffffU;
@@ -844,14 +844,14 @@ bool VStreamUserGetCommon (int op, uint32_t *rdata, int *status, const uint32_t 
     VInitSendBuf(sbuf);
 
     sbuf.type            = stream_get_word;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
     sbuf.param           = param;
 
     *((uint32_t*)sbuf.data) = wdata & 0xffffffffU;
 
     VExch(&sbuf, &rbuf, node);
 
-    if (op != TRY_CHECK)
+    if (op != stream_enum::TRY_CHECK)
     {
         *status = rbuf.status;
         *rdata = rbuf.data_in & 0xffffffffU;
@@ -876,7 +876,7 @@ uint64_t VStreamUserCommon (const int op, const uint64_t data, const int param, 
     VInitSendBuf(sbuf);
 
     sbuf.type            = stream_snd_dword;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
     sbuf.param           = param;
 
     *((uint64_t*)sbuf.data) = data;
@@ -901,14 +901,14 @@ bool VStreamUserGetCommon (int op, uint64_t *rdata, int *status, const uint64_t 
     VInitSendBuf(sbuf);
 
     sbuf.type            = stream_get_dword;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
 
     VExch(&sbuf, &rbuf, node);
 
     *((uint64_t*)sbuf.data) = wdata;
 
 
-    if (op != TRY_CHECK)
+    if (op != stream_enum::TRY_CHECK)
     {
         *status = rbuf.status;
         *rdata  = (uint64_t)rbuf.data_in | ((uint64_t)rbuf.data_in_hi << 32);
@@ -932,7 +932,7 @@ bool VStreamUserBurstSendCommon (const int op, const int burst_type, uint8_t* da
     VInitSendBuf(sbuf);
 
     sbuf.type               = stream_snd_burst;
-    sbuf.op                 = (addr_bus_trans_op_t)op;
+    sbuf.op                 = (addr_bus_enum::addr_bus_trans_op_t)op;
     sbuf.num_burst_bytes    = bytesize % DATABUF_SIZE;
     sbuf.param              = param;
     *((uint32_t*)sbuf.data) = burst_type; // Re-use data field of send buffer for burst sub-operation
@@ -940,7 +940,7 @@ bool VStreamUserBurstSendCommon (const int op, const int burst_type, uint8_t* da
     // The number of write bytes is either 1, when a fill/check operation (with first bytes),
     // or none when a pure burst transaction or the same as the bytesize value.
     int num_of_wr_bytes = (burst_type == BURST_TRANS)                         ? 0 :
-                          (op == TRY_CHECK_BURST && burst_type != BURST_NORM) ? 1 :
+                          (op == stream_enum::TRY_CHECK_BURST && burst_type != BURST_NORM) ? 1 :
                                                                                 sbuf.num_burst_bytes;
 
     for (int idx = 0; idx < num_of_wr_bytes; idx++)
@@ -969,7 +969,7 @@ bool VStreamUserBurstGetCommon (const int op, const int param, uint8_t* data, co
     VInitSendBuf(sbuf);
 
     sbuf.type            = stream_get_burst;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
     sbuf.num_burst_bytes = bytesize % DATABUF_SIZE;
     sbuf.param           = param;
 
@@ -978,7 +978,7 @@ bool VStreamUserBurstGetCommon (const int op, const int param, uint8_t* data, co
     *status = rbuf.status;
 
     // Return data for normal/data transactions, but only if not a try with none available
-    if ((param == BURST_NORM || param == BURST_DATA) && !((stream_operation_t)sbuf.op == TRY_GET_BURST && !rbuf.interrupt))
+    if ((param == BURST_NORM || param == BURST_DATA) && !((stream_enum::stream_operation_t)sbuf.op == stream_enum::TRY_GET_BURST && !rbuf.interrupt))
     {
         for (int idx = 0; idx < sbuf.num_burst_bytes; idx++)
         {
@@ -1004,7 +1004,7 @@ bool VStreamUserBurstGetCommon (const int op, const int param, uint8_t* data, in
     VInitSendBuf(sbuf);
 
     sbuf.type            = stream_get_burst;
-    sbuf.op              = (addr_bus_trans_op_t)op;
+    sbuf.op              = (addr_bus_enum::addr_bus_trans_op_t)op;
     sbuf.num_burst_bytes = *bytesize % DATABUF_SIZE;
     sbuf.param           = param;
 
@@ -1013,7 +1013,7 @@ bool VStreamUserBurstGetCommon (const int op, const int param, uint8_t* data, in
     *status = rbuf.status;
 
     // Return data for normal/data transactions, but only if not a try with none available
-    if ((param == BURST_NORM || param == BURST_DATA) && !((stream_operation_t)sbuf.op == TRY_GET_BURST && !rbuf.interrupt))
+    if ((param == BURST_NORM || param == BURST_DATA) && !((stream_enum::stream_operation_t)sbuf.op == stream_enum::TRY_GET_BURST && !rbuf.interrupt))
     {
         for (int idx = 0; idx < rbuf.num_burst_bytes; idx++)
         {
@@ -1046,7 +1046,7 @@ int VStreamWaitGetCount (const int op, const bool txnrx, const uint32_t node)
 
     VInitSendBuf(sbuf);
 
-    sbuf.op                = (addr_bus_trans_op_t)op;
+    sbuf.op                = (addr_bus_enum::addr_bus_trans_op_t)op;
     *((uint32_t*)sbuf.data) = txnrx ? 1 : 0;
 
     VExch(&sbuf, &rbuf, node);
@@ -1082,7 +1082,7 @@ int VTick (const uint32_t ticks, const bool done, const bool error, const uint32
         sbuf.error       = (error && (idx == 0)) ? 1 : 0;
 
         // Operation is to wait for clock
-        sbuf.op          = WAIT_FOR_CLOCK;
+        sbuf.op          = addr_bus_enum::WAIT_FOR_CLOCK;
 
         // Exchange the tick command with simulator code
         VExch(&sbuf, &rbuf, node);
@@ -1133,7 +1133,7 @@ void VSetTestName (const char* data, const int bytesize, const uint32_t node)
     VInitSendBuf(sbuf);
 
     sbuf.type            = trans_idle;
-    sbuf.op              = SET_TEST_NAME;
+    sbuf.op              = addr_bus_enum::SET_TEST_NAME;
     sbuf.num_burst_bytes = bytesize % DATABUF_SIZE;
 
     for (int idx = 0; idx < sbuf.num_burst_bytes; idx++)
@@ -1160,7 +1160,7 @@ void VSetModelOptions (const int option, const int optval, const uint32_t node)
     VInitSendBuf(sbuf);
 
     sbuf.type           = trans_idle;
-    sbuf.op             = SET_MODEL_OPTIONS;
+    sbuf.op             = addr_bus_enum::SET_MODEL_OPTIONS;
     sbuf.param          = option;
 
     *((int*)sbuf.data)  = optval;
@@ -1182,7 +1182,7 @@ void VGetModelOptions (const int option, int &optval, const uint32_t node)
     VInitSendBuf(sbuf);
 
     sbuf.type           = trans_idle;
-    sbuf.op             = GET_MODEL_OPTIONS;
+    sbuf.op             = addr_bus_enum::GET_MODEL_OPTIONS;
     sbuf.param          = option;
 
     VExch(&sbuf, &rbuf, node);
@@ -1200,7 +1200,7 @@ void VGetModelOptions (const int option, bool &optval, const uint32_t node)
     VInitSendBuf(sbuf);
 
     sbuf.type           = trans_idle;
-    sbuf.op             = GET_MODEL_OPTIONS;
+    sbuf.op             = addr_bus_enum::GET_MODEL_OPTIONS;
     sbuf.param          = option;
 
     VExch(&sbuf, &rbuf, node);
@@ -1224,7 +1224,7 @@ void VSetBurstMode (const int mode, const uint32_t node)
     VInitSendBuf(sbuf);
 
     sbuf.type           = trans_idle;
-    sbuf.op             = SET_BURST_MODE;
+    sbuf.op             = addr_bus_enum::SET_BURST_MODE;
 
     *((int*)sbuf.data)  = mode;
 
@@ -1245,7 +1245,7 @@ int  VGetBurstMode (const uint32_t node)
     VInitSendBuf(sbuf);
 
     sbuf.type           = trans_idle;
-    sbuf.op             = GET_BURST_MODE;
+    sbuf.op             = addr_bus_enum::GET_BURST_MODE;
 
     VExch(&sbuf, &rbuf, node);
 

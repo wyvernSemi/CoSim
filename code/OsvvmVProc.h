@@ -15,6 +15,7 @@
 //
 //  Revision History:
 //    Date      Version    Description
+//    12/2026   ????.??    Updates for enumerated types
 //    10/2023   2023.09    Fixes for sync'ing operation enumerated types
 //    05/2023   2023.05    Adding asynchronous transaction support
 //    03/2023   2023.04    Adding basic stream support
@@ -125,95 +126,27 @@ typedef enum trans_type_e
 
 } trans_type_e;
 
-typedef enum addr_bus_trans_op_e
+#ifdef __cplusplus
+// Avoid name clashes with stream_operation_e
+namespace addr_bus_enum
 {
-    NOT_DRIVEN = 0,
-    
-    WAIT_FOR_CLOCK,
-    WAIT_FOR_TRANSACTION,
-    WAIT_FOR_WRITE_TRANSACTION, WAIT_FOR_READ_TRANSACTION,
-    GET_TRANSACTION_COUNT,
-    GET_WRITE_TRANSACTION_COUNT, GET_READ_TRANSACTION_COUNT,
-    GET_ALERTLOG_ID,
-    
-    SET_USE_RANDOM_DELAYS,
-    GET_USE_RANDOM_DELAYS,
-    SET_DELAYCOV_ID,
-    GET_DELAYCOV_ID,
-    
-    SET_BURST_MODE,
-    GET_BURST_MODE,
-    
-    SET_MODEL_OPTIONS,
-    GET_MODEL_OPTIONS,
-    
-    EXTEND_DIRECTIVE_OP,
-    EXTEND_OP,
-    
-    INTERRUPT_RETURN,
-    
-    WRITE_OP,
-    WRITE_ADDRESS,
-    WRITE_DATA,
-    ASYNC_WRITE,
-    ASYNC_WRITE_ADDRESS,
-    ASYNC_WRITE_DATA,
-    
-    EXTEND_WRITE_OP,
-    
-    READ_OP,
-    READ_ADDRESS,
-    READ_DATA,
-    READ_CHECK,
-    READ_DATA_CHECK,
-    ASYNC_READ,
-    ASYNC_READ_ADDRESS,
-    ASYNC_READ_DATA,
-    ASYNC_READ_DATA_CHECK,
-    
-    EXTEND_READ_OP,
-    
-    WRITE_AND_READ,
-    ASYNC_WRITE_AND_READ,
-    
-    WRITE_BURST,
-    ASYNC_WRITE_BURST,
-    
-    READ_BURST,
-    
-    MULTIPLE_DRIVER_DETECT,
+#endif
+#  include "addr_bus_enum.h"
 
-    SET_TEST_NAME = 1024
-} addr_bus_trans_op_t;
+#ifdef __cplusplus
+}
+#endif
 
-typedef enum stream_operation_e
+#ifdef __cplusplus
+// Avoid name clashes with addr_bus_trans_op_e
+namespace stream_enum
 {
-    //NOT_DRIVEN = 0,
-    //WAIT_FOR_CLOCK,
-    //WAIT_FOR_TRANSACTION,
-    STR_GET_TRANSACTION_COUNT = 3,
-    //GET_ALERTLOG_ID,
-    //SET_BURST_MODE,
-    //GET_BURST_MODE,
-    //GOT_BURST,
-    //SET_MODEL_OPTIONS,
-    //GET_MODEL_OPTIONS,
-    SEND = 17,
-    SEND_ASYNC,
-    SEND_BURST,
-    SEND_BURST_ASYNC,
-    EXTEND_TX_OP,
-    START_OF_RX_OPS,
-    GET,
-    TRY_GET,
-    GET_BURST,
-    TRY_GET_BURST,
-    CHECK,
-    TRY_CHECK,
-    CHECK_BURST,
-    TRY_CHECK_BURST,
-
-} stream_operation_t;
+#  include "stream_enum.h"
+}
+#else
+// For C API, use specific header to avoid name clashes
+#  include "stream_enum_c.h"
+#endif
 
 typedef enum burst_write_type_e
 {
@@ -233,7 +166,7 @@ typedef enum burst_write_type_e
 
 typedef struct
 {
-    addr_bus_trans_op_t op;
+    addr_bus_enum::addr_bus_trans_op_t op;
     trans_type_e        type;
     uint32_t            prot;
     uint64_t            addr;

@@ -419,7 +419,7 @@ void pcieVcInterface::run(void)
             switch (operation)
             {
 
-            case GET_MODEL_OPTIONS :
+            case addr_bus_enum::GET_MODEL_OPTIONS :
 
                 VRead(GETOPTIONS,    &option,       DELTACYCLE, node);
                 switch (option)
@@ -437,7 +437,7 @@ void pcieVcInterface::run(void)
 
                 break;
 
-            case SET_MODEL_OPTIONS :
+            case addr_bus_enum::SET_MODEL_OPTIONS :
 
                 VRead(GETOPTIONS,    &option,       DELTACYCLE, node);
                 VRead(GETINTTOMODEL, &int_to_model, DELTACYCLE, node);
@@ -498,8 +498,8 @@ void pcieVcInterface::run(void)
                 }
                 break;
 
-            case WRITE_OP :
-            case ASYNC_WRITE_ADDRESS :
+            case addr_bus_enum::WRITE_OP :
+            case addr_bus_enum::ASYNC_WRITE_ADDRESS :
 
                 VRead64(GETADDRESS,     &address,    DELTACYCLE, node);
                 VRead64(GETDATATOMODEL, &wdata,      DELTACYCLE, node);
@@ -531,7 +531,7 @@ void pcieVcInterface::run(void)
                     break;
 
                 case MSG_TRANS :
-                    if (operation != ASYNC_WRITE_ADDRESS)
+                    if (operation != addr_bus_enum::ASYNC_WRITE_ADDRESS)
                     {
                         pcie->message(address, txdatabuf, wdatawidth/8, tag++, rid, false, digest_mode);
                     }
@@ -595,7 +595,7 @@ void pcieVcInterface::run(void)
                     rd_lck        = VWrite(GETPARAMS, PARAM_RDLCK,      DELTACYCLE, node);
                     status        = VWrite(GETPARAMS, PARAM_CMPLSTATUS, DELTACYCLE, node);
 
-                    if (operation == ASYNC_WRITE_ADDRESS)
+                    if (operation == addr_bus_enum::ASYNC_WRITE_ADDRESS)
                     {
                         be            = 0;
                         word_len      = 0;
@@ -636,15 +636,15 @@ void pcieVcInterface::run(void)
                 }
                 break;
 
-            case READ_OP :
-            case ASYNC_READ_ADDRESS :
-            case READ_ADDRESS :
-            case READ_DATA :
-            case ASYNC_READ_DATA :
+            case addr_bus_enum::READ_OP :
+            case addr_bus_enum::ASYNC_READ_ADDRESS :
+            case addr_bus_enum::READ_ADDRESS :
+            case addr_bus_enum::READ_DATA :
+            case addr_bus_enum::ASYNC_READ_DATA :
 
                 VRead64(GETDATAWIDTH, &rdatawidth, DELTACYCLE, node);
 
-                if (operation != READ_DATA && operation != ASYNC_READ_DATA)
+                if (operation != addr_bus_enum::READ_DATA && operation != addr_bus_enum::ASYNC_READ_DATA)
                 {
                     VRead64(GETADDRESS,   &address,    DELTACYCLE, node);
 
@@ -690,7 +690,7 @@ void pcieVcInterface::run(void)
                     }
                 }
 
-                if (operation != READ_ADDRESS && operation != ASYNC_READ_ADDRESS)
+                if (operation != addr_bus_enum::READ_ADDRESS && operation != addr_bus_enum::ASYNC_READ_ADDRESS)
                 {
                     // Blocking read, so do a wait for the completion
                     pcie->waitForCompletion();
@@ -728,7 +728,7 @@ void pcieVcInterface::run(void)
 
                 break;
 
-            case WRITE_BURST :
+            case addr_bus_enum::WRITE_BURST :
 
                 VRead64(GETADDRESS,     &address,    DELTACYCLE, node);
                 VRead64(GETDATAWIDTH,   &wdatawidth, DELTACYCLE, node);
@@ -799,7 +799,7 @@ void pcieVcInterface::run(void)
 
                 break;
 
-            case READ_BURST :
+            case addr_bus_enum::READ_BURST :
 
                 VRead64(GETADDRESS,     &address,    DELTACYCLE, node);
                 VRead64(GETDATAWIDTH,   &rdatawidth, DELTACYCLE, node);
@@ -841,14 +841,14 @@ void pcieVcInterface::run(void)
 
                 break;
 
-            case WAIT_FOR_CLOCK :
+            case addr_bus_enum::WAIT_FOR_CLOCK :
 
                 VRead(GETINTTOMODEL, &int_to_model, DELTACYCLE, node);
                 pcie->sendIdle(int_to_model);
                 break;
 
             // For processing Non-TLP requests
-            case EXTEND_DIRECTIVE_OP:
+            case addr_bus_enum::EXTEND_DIRECTIVE_OP:
 
                 VRead(GETOPTIONS,    &option,       DELTACYCLE, node);
 
@@ -1036,7 +1036,7 @@ void pcieVcInterface::run(void)
                 break;
 
             // For processing Incoming TLP requests
-            case EXTEND_OP :
+            case addr_bus_enum::EXTEND_OP :
 
                 VRead(GETOPTIONS,    &option,       DELTACYCLE, node);
                 switch (option)
