@@ -37,7 +37,7 @@
 // ------------------------------------------------------------------------------
 
 #include <cstdint>
-#include "hal.h"
+#include "../hal.h"
 
 // ------------------------------------------------------------------------------
 // Main entry point for embedded program
@@ -50,7 +50,7 @@ OSVVMMAIN ()
   uint32_t                 value;
   int                      error = 0;
 
-  cyclonev_periphs_t *regs = new(cyclonev_periphs_t);
+  periphs_t *regs = new(periphs_t);
 
   regs->gpio0->gpio_swporta_dr->SWPORTA_DR(wvalue[0]);
 

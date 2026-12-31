@@ -52,7 +52,7 @@ library osvvm_Axi4 ;
 
 library osvvm_sysrdl;
   use osvvm_sysrdl.axi4lite_intf_pkg.all;
-  use osvvm_sysrdl.cyclonev_periphs_pkg.all;
+  use osvvm_sysrdl.periphs_pkg.all;
 
 entity TbAxi4LiteRdl is
 end entity TbAxi4LiteRdl ;

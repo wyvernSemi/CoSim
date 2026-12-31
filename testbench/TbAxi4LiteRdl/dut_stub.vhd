@@ -51,7 +51,7 @@ library osvvm_Axi4 ;
 
 library osvvm_sysrdl;
   use osvvm_sysrdl.axi4lite_intf_pkg.all ;
-  use osvvm_sysrdl.cyclonev_periphs_pkg.all ;
+  use osvvm_sysrdl.periphs_pkg.all ;
 
 entity dut_stub is
 port (
@@ -75,8 +75,8 @@ architecture stub of dut_stub is
     ARADDR(23 downto 0)
   ) ;
 
-  signal hw_in         : cyclonev_periphs_in_t;
-  signal hw_out        : cyclonev_periphs_out_t;
+  signal hw_in         : periphs_in_t;
+  signal hw_out        : periphs_out_t;
 
   signal arst_n        : std_logic ;
 
@@ -86,7 +86,7 @@ begin
   arst_n <= '1' when nReset = '1' else '0' ;
 
   --------------------------------------------------
-  Registers_1 : entity osvvm_sysrdl.cyclonev_periphs
+  Registers_1 : entity osvvm_sysrdl.periphs
   --
   -- Auto-generated register block
   --------------------------------------------------

@@ -33,7 +33,7 @@
 
 SetSaveWaves true
 
-MkVproc    $::osvvm::OsvvmCoSimDirectory/tests/sysrdl
+MkVproc    $::osvvm::OsvvmCoSimDirectory/tests/sysrdl/app
 TestName   CoSim_Rdl
 simulate   TbAb_CoSim_Rdl [CoSim]
 

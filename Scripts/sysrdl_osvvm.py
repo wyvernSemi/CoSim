@@ -111,7 +111,7 @@ class Listener(RDLListener) :
     if self.cosim :
       cast_type   = "uint64_t"
     else :
-      cast_type   = type_prefix + "t*"
+      cast_type   = "osvvm__" + type_prefix + "t*"
 
     print("// -----------------------------------------------------\n//")
     print("class " + osvvm_type + " {\npublic:")
@@ -131,7 +131,7 @@ class Listener(RDLListener) :
     if self.cosim :
       cast_type   = "uint32_t"
     else :
-      cast_type   = type_prefix + "t*"
+      cast_type   = "osvvm__" + type_prefix + "t*"
 
     print("\n    inline uint32_t* get_addr() {return (uint32_t*)((uint64_t)reg);}")
 
@@ -202,13 +202,13 @@ class Listener(RDLListener) :
       # Add write and read methods for whole register
       print("    inline void     value (const " + base_type + " data) {")
       print("                        uint32_t addr = reg;")
-      print("                        VTransUserCommon(WRITE_OP, &addr, data, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
+      print("                        VTransUserCommon(addr_bus_enum::WRITE_OP, &addr, data, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
       print("                        VTick(rand() % " + str(self.delay) + ", false, false, SOC_OSVVM_NODE" + str(self.node) + ");")
       print("                    };\n")
       print("    inline " + base_type + " value()                    {")
       print("                        uint32_t addr = reg;")
       print("                        uint32_t rdata;")
-      print("                        rdata = VTransUserCommon(READ_OP, &addr, (uint32_t)0, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
+      print("                        rdata = VTransUserCommon(addr_bus_enum::READ_OP, &addr, (uint32_t)0, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
       print("                        VTick(rand() % " + str(self.delay) + ", false, false, SOC_OSVVM_NODE" + str(self.node) + ");\n")
       print("                        return rdata;")
       print("                    };")
@@ -250,13 +250,13 @@ class Listener(RDLListener) :
     if rmw :
       print("    inline void     " + field_name + " (const " + base_type + " data) {")
       print("                        uint32_t rdata;\n                        uint32_t reg64_off = reg + " + str(offset) + ";\n");
-      print("                        rdata = VTransUserCommon(READ_OP, &reg64_off, (uint32_t)0, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
+      print("                        rdata = VTransUserCommon(addr_bus_enum::READ_OP, &reg64_off, (uint32_t)0, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
 
       print("                        rdata &= " + hex(0xffffffff & ~(((1 << (msb+1-lsb))-1) << lsb)) + ";")
 
       print("                        rdata |= (data & " + hex((1 << (msb+1-lsb))-1) + ") << " + str(lsb) + ";\n")
       print("                        reg64_off = reg + " + str(offset) + ";");
-      print("                        VTransUserCommon(WRITE_OP, &reg64_off, rdata, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
+      print("                        VTransUserCommon(addr_bus_enum::WRITE_OP, &reg64_off, rdata, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
       print("                        VTick(rand() % " + str(self.delay) + ", false, false, SOC_OSVVM_NODE" + str(self.node) + ");")
       print("                      };\n")
 
@@ -268,7 +268,7 @@ class Listener(RDLListener) :
       if lsb/4 != 0 :
         print(" + " + str(int(lsb/4)), end = "")
       print(";\n")
-      print("                        VTransUserCommon(WRITE_OP, &reg_byte, wdata, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
+      print("                        VTransUserCommon(addr_bus_enum::WRITE_OP, &reg_byte, wdata, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");")
       print("                        VTick(rand() % " + str(self.delay) + ", false, false, SOC_OSVVM_NODE" + str(self.node) + ");");
       print("                    };\n")
 
@@ -276,7 +276,7 @@ class Listener(RDLListener) :
     print("    inline "+ base_type + " " + field_name + " () {")
     print("                        uint32_t rdata;\n")
     print("                        uint32_t reg64_off = reg + " + str(offset) + ";\n");
-    print("                        rdata = VTransUserCommon(READ_OP, &reg64_off, (uint32_t)0, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");");
+    print("                        rdata = VTransUserCommon(addr_bus_enum::READ_OP, &reg64_off, (uint32_t)0, &dummy_status, 0, SOC_OSVVM_NODE" + str(self.node) + ");");
 
     print("                        VTick(rand() % " + str(self.delay) + ", false, false, SOC_OSVVM_NODE" + str(self.node) + ");\n")
 

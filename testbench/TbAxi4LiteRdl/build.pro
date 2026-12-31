@@ -41,8 +41,8 @@ exec make --no-print-directory -C $testdir
 # Analyze PeakRDL code
 analyze    $testdir/axi4lite_intf_pkg/axi4lite_intf_pkg.vhd
 analyze    $testdir/vhdl/reg_utils.vhd
-analyze    $testdir/vhdl/cyclonev_periphs_pkg.vhd
-analyze    $testdir/vhdl/cyclonev_periphs.vhd
+analyze    $testdir/vhdl/periphs_pkg.vhd
+analyze    $testdir/vhdl/periphs.vhd
 
 # Analyse DUT stub code, containng the register block
 analyze    dut_stub.vhd

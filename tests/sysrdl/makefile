@@ -43,7 +43,7 @@ CFGFILE         = $(ROOTNAME).toml
 
 # Top level address maps
 MEMMAP          = osvvm
-REGTOP          = cyclonev_periphs
+REGTOP          = periphs
 
 # HTML documentation
 HTMLDIR         = doc
@@ -79,7 +79,7 @@ $(HTMLTOP) : $(SYSRDL)
 	@peakrdl html $< -o $(HTMLDIR) --top $(MEMMAP)
 
 $(CHDR) : $(SYSRDL)
-	@peakrdl c-header $< -b $(BITFIELDORDER) -o $@
+	@peakrdl c-header $< -b $(BITFIELDORDER) --type-style hier --top $(MEMMAP) -o $@
 
 $(VHDL) : $(SYSRDL)
 	@peakrdl regblock-vhdl --peakrdl-cfg $(CFGFILE) --cpuif $(VHDLIF) --copy-utils-pkg $< -o $(VHDLDIR) --top $(REGTOP)

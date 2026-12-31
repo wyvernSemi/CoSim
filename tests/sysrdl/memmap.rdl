@@ -782,7 +782,7 @@ regfile uart0 {
 // #######################################
 // Peripheral address map
 // #######################################
-addrmap cyclonev_periphs {
+addrmap periphs {
 
   littleendian;
   default accesswidth = 32;
@@ -814,5 +814,5 @@ addrmap osvvm {
     memwidth   = 32;
   } ram @ 0x10000000;
 
-  cyclonev_periphs periphs @ 0xff000000;
+  periphs periphs @ 0x20000000;
 };
