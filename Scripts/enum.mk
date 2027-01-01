@@ -67,12 +67,14 @@ $(ABENUMFILE) : $(VHDLENUMABPKG)
          -v cname=$(ABCTYPENAME)                    \
          -v custentry=$(ABCUSTENTRY)                \
          $< > $@
+	@touch -d "1 minute ago" $@
 
 $(STREAMENUMFILE) : $(VHDLENUMSTPKG)
 	@awk -f $(AWKSCRIPT)                            \
          -v vname=$(STVTYPENAME)                    \
          -v cname=$(STCTYPENAME)                    \
          $< > $@
+	@touch -d "1 minute ago" $@
 
 $(STREAMCENUMFILE) : $(VHDLENUMSTPKG)
 	@awk -f $(AWKSCRIPT)                            \
@@ -80,6 +82,7 @@ $(STREAMCENUMFILE) : $(VHDLENUMSTPKG)
          -v cname=$(STCTYPENAME)                    \
          -v prefix=STRM_                            \
          $< > $@
-
+	@touch -d "1 minute ago" $@
+ 
 clean:
 	@rm -f $(ABENUMFILE) $(STREAMENUMFILE) $(STREAMCENUMFILE)

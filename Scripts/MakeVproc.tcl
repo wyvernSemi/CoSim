@@ -162,8 +162,7 @@ proc mk_vproc_common {testname libname} {
     set flags "$flags -DVHDLINTEGER64"
   }
 
-  exec make --no-print-directory -C $::osvvm::OsvvmCoSimDirectory \
-            -f Scripts/enum.mk
+  mk_enum
   
   exec make --no-print-directory -C $::osvvm::OsvvmCoSimDirectory \
             -f $mkfilearg                                         \
@@ -182,10 +181,30 @@ proc mk_vproc_common {testname libname} {
 # -------------------------------------------------------------------------
 
 proc mk_vproc_clean {testname} {
+
   exec make --no-print-directory -C $::osvvm::OsvvmCoSimDirectory \
-            USRCDIR=$testname OPDIR=$::osvvm::CurrentSimulationDirectory  clean
+            USRCDIR=$testname OPDIR=$::osvvm::CurrentSimulationDirectory clean
+
   exec make --no-print-directory -C $::osvvm::OsvvmCoSimDirectory \
             -f Scripts/enum.mk clean
+}
+
+
+# -------------------------------------------------------------------------
+# mk_enum
+#
+# Do a clean build of auto-generated
+#
+# -------------------------------------------------------------------------
+
+proc mk_enum {} {
+
+  exec make --no-print-directory -C $::osvvm::OsvvmCoSimDirectory \
+            -f Scripts/enum.mk clean
+            
+  exec make --no-print-directory -C $::osvvm::OsvvmCoSimDirectory \
+            -f Scripts/enum.mk
+
 }
 
 # -------------------------------------------------------------------------
@@ -267,8 +286,7 @@ proc MkVprocGhdlMain {testname {libname ""} } {
 
   set ::env(LD_LIBRARY_PATH) ./
   
-  exec make -f $::osvvm::OsvvmCoSimDirectory/Scripts/enum.mk clean
-  exec make -f $::osvvm::OsvvmCoSimDirectory/Scripts/enum.mk
+  mk_enum
 
   exec make -f $::osvvm::OsvvmCoSimDirectory/makefile.ghdl clean
 
