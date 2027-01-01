@@ -2,6 +2,8 @@
 
 | Revision  |  Release Summary | 
 ------------|-------------------
+| ????.??   | Auto-generation of transaction enums |
+|           | Support for SystemRDL and native compile co-simulation |
 | 2026.12   | streamGetBurst updated to add returning RX byte count |
 |           | Added C API for low level routines |
 | 2026.08   | Added support for DLL and PHY traffic generation over MIT for PCIe VC |
@@ -18,6 +20,10 @@
 | 2023.07   | Updates to RISC-V ISS libraries and headers for FreeRTOS support |
 | 2023.05   | Support for split transactions, responder, streaming and checking |
 | 2023.01   | Initial release |
+
+## ????.?? January 2027
+- Transaction operation enumerated types for C and C++ now auto-generated from VHDL for both address bus and streaming MITs
+- Support for generation of co-sim HAL register access code from SystemRDL to compile embedded software for both target processor and natively on host
 
 ## 2026.12 December 2026
 - Variants of streamGetBurst added to return RX byte count when bytesize parameter passed in as an integer pointer.
